@@ -1,0 +1,81 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlashLearn | Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        min-height: 100vh;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .tab.active {
+        background: #3b82f6;
+      }
+    </style>
+  </head>
+  <body class="flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-8 text-white shadow-2xl">
+      <h1 class="text-4xl font-bold text-center mb-2">📚 FlashLearn</h1>
+      <p class="text-center text-gray-300 mb-8">Smart Flashcard Learning</p>
+
+      <!-- tabs -->
+      <div class="flex gap-2 mb-6">
+        <button
+          id="loginTab"
+          class="tab active w-1/2 py-3 rounded-xl font-semibold duration-300"
+        >
+          Login
+        </button>
+
+        <button
+          id="registerTab"
+          class="tab w-1/2 py-3 rounded-xl font-semibold bg-white/10 duration-300"
+        >
+          Register
+        </button>
+      </div>
+
+      <!-- form -->
+      <form id="authForm" class="space-y-4">
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          required
+          class="w-full p-4 rounded-xl bg-white/10 outline-none placeholder-gray-300"
+        />
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+          class="w-full p-4 rounded-xl bg-white/10 outline-none placeholder-gray-300"
+        />
+
+        <button
+          id="submitBtn"
+          class="w-full bg-blue-500 hover:bg-blue-600 py-4 rounded-xl font-bold text-lg duration-300"
+        >
+          Login
+        </button>
+      </form>
+
+      <p id="msg" class="text-center mt-5 text-sm text-red-300"></p>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

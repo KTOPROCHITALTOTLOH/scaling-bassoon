@@ -1,0 +1,142 @@
+<!-- dashboard.html -->
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlashLearn Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        min-height: 100vh;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .modal {
+        display: none;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+    </style>
+  </head>
+
+  <body class="text-white p-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- top -->
+      <div
+        class="glass rounded-3xl p-6 mb-6 flex flex-col md:flex-row gap-4 justify-between items-center"
+      >
+        <div>
+          <h1 class="text-3xl font-bold">📚 FlashLearn</h1>
+          <p id="timer" class="text-gray-300 mt-1">00:00</p>
+        </div>
+
+        <div class="flex gap-3 flex-wrap">
+          <button
+            id="addBtn"
+            class="bg-blue-500 hover:bg-blue-600 px-5 py-3 rounded-xl font-semibold"
+          >
+            + Yangi karta
+          </button>
+
+          <button
+            id="studyBtn"
+            class="bg-green-500 hover:bg-green-600 px-5 py-3 rounded-xl font-semibold"
+          >
+            ▶ O‘rganishni boshlash
+          </button>
+
+          <button
+            id="logoutBtn"
+            class="bg-red-500 hover:bg-red-600 px-5 py-3 rounded-xl font-semibold"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- tools -->
+      <div class="grid md:grid-cols-4 gap-4 mb-6">
+        <input
+          id="search"
+          placeholder="Qidirish..."
+          class="glass p-4 rounded-2xl outline-none"
+        />
+
+        <select
+          id="filter"
+          class="glass p-4 rounded-2xl outline-none text-white bg-transparent"
+        >
+          <option value="all">Hammasi</option>
+          <option value="learned">O‘rganilgan</option>
+          <option value="not">O‘rganilmagan</option>
+        </select>
+
+        <select
+          id="sort"
+          class="glass p-4 rounded-2xl outline-none text-white bg-transparent"
+        >
+          <option value="date">Sana</option>
+          <option value="az">Alifbo</option>
+        </select>
+
+        <div class="glass p-4 rounded-2xl text-center">
+          <span id="count">0</span> ta karta
+        </div>
+      </div>
+
+      <!-- cards -->
+      <div id="cardsBox" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- modal -->
+    <div
+      id="modal"
+      class="modal fixed inset-0 bg-black/60 items-center justify-center p-4"
+    >
+      <div class="glass rounded-3xl p-6 w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-4">Karta qo‘shish</h2>
+
+        <input
+          id="front"
+          placeholder="Oldi (apple)"
+          class="w-full p-4 rounded-xl bg-white/10 mb-3 outline-none"
+        />
+
+        <input
+          id="back"
+          placeholder="Orqasi (olma)"
+          class="w-full p-4 rounded-xl bg-white/10 mb-4 outline-none"
+        />
+
+        <div class="flex gap-3">
+          <button
+            id="saveBtn"
+            class="w-full bg-blue-500 py-3 rounded-xl font-bold"
+          >
+            Saqlash
+          </button>
+
+          <button
+            id="closeBtn"
+            class="w-full bg-gray-600 py-3 rounded-xl font-bold"
+          >
+            Yopish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

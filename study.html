@@ -1,0 +1,90 @@
+<!-- study.html -->
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlashLearn | Study</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        min-height: 100vh;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .card {
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+      }
+
+      .card.flipped {
+        transform: rotateY(180deg);
+      }
+
+      .face {
+        backface-visibility: hidden;
+      }
+
+      .back {
+        transform: rotateY(180deg);
+      }
+    </style>
+  </head>
+
+  <body class="text-white flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+      <!-- top -->
+      <div class="glass rounded-3xl p-4 mb-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">📚 Study Mode</h1>
+        <p id="progress">0/0</p>
+      </div>
+
+      <!-- swiper -->
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper" id="swiperWrapper">
+          <!-- cards JS orqali keladi -->
+        </div>
+      </div>
+
+      <!-- controls -->
+      <div class="flex justify-center gap-4 mt-6">
+        <button id="wrongBtn" class="bg-red-500 px-5 py-3 rounded-xl font-bold">
+          Bilmadim 👎
+        </button>
+
+        <button id="flipBtn" class="bg-blue-500 px-5 py-3 rounded-xl font-bold">
+          Flip 🔄
+        </button>
+
+        <button
+          id="rightBtn"
+          class="bg-green-500 px-5 py-3 rounded-xl font-bold"
+        >
+          Bildim 👍
+        </button>
+
+        <button
+          id="speakBtn"
+          class="bg-purple-500 px-5 py-3 rounded-xl font-bold"
+        >
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="study.js"></script>
+  </body>
+</html>
